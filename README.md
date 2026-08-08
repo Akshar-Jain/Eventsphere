@@ -127,8 +127,8 @@ EventSphere/
 
 1. Clone the repo:
 ```bash
-git clone https://github.com/Akshar-Jain/eventsphere.git
-cd eventsphere
+git clone https://github.com/Akshar-Jain/Eventsphere.git
+cd Eventsphere
 ```
 
 2. Install backend dependencies:
