@@ -1,6 +1,6 @@
 # EventSphere 🌐
 
-> A modern, full-stack **Event Management Portal** built for Ramdeobaba University (RBU) — featuring digital ticket passes, role-based admin controls, a gate scanner, a review & rating system, and a beautiful dark/light UI.
+> A modern, full-stack **Event Management Portal** featuring digital ticket passes, role-based admin controls, a gate scanner, a review & rating system, and a beautiful dark/light UI.
 
 ---
 
