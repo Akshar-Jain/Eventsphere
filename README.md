@@ -123,71 +123,108 @@ EventSphere/
 
 ## 🚀 Local Setup & Installation
 
-### Prerequisites
-- **Node.js**: v18 or higher
-- **Supabase Account**: A free [Supabase](https://supabase.com) account and project
+### 1. Prerequisites
+Before getting started, make sure you have the following installed on your machine:
+- **Node.js** (v18 or higher) — [Download Node.js](https://nodejs.org)
+- **Git** — [Download Git](https://git-scm.com)
+- **Supabase Account** — Create a free account at [supabase.com](https://supabase.com)
 
 ---
 
-### Step-by-Step Setup
+### Step 1 — Open Command Prompt
+Open a terminal on your computer using either of these methods:
+- **Option A (Windows Command Prompt)**: Press `Win + R` on your keyboard, type `cmd`, and press `Enter`.
+- **Option B (VS Code Terminal)**: Open VS Code, and click **Terminal** → **New Terminal** from the top menu.
 
-#### 1. Clone the Repository
-```bash
+---
+
+### Step 2 — Clone the Repository
+In your command prompt window, clone the repository and navigate into the project directory:
+
+```cmd
 git clone https://github.com/Akshar-Jain/Eventsphere.git
 cd Eventsphere
 ```
 
-#### 2. Configure Backend (`server/`)
-Navigate to the `server` directory and install dependencies:
-```bash
-cd server
-npm install
-```
+---
 
-Create a file named `.env` in the `server/` directory:
-```env
-PORT=5000
-SUPABASE_URL=https://hsygqtygxdvagfxctbuy.supabase.co
-SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhzeWdxdHlneGR2YWdmeGN0YnV5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYwMDc0MDEsImV4cCI6MjEwMTU4MzQwMX0.CVDmZURQK49gNUwkQWcrbYXjVlFXZVzWf27J9YZskGo
-JWT_SECRET=eventsphere_super_secret_jwt_key_2026
-```
+### Step 3 — Backend Setup (Terminal 1)
+1. Navigate into the `server` folder and install dependencies:
+   ```cmd
+   cd server
+   npm install
+   ```
 
-Start the backend server:
-```bash
-node index.js
-# or: npm run dev
-```
-*(Runs on `http://localhost:5000`)*
+2. Create the `server/.env` file directly from Command Prompt by running:
+   ```cmd
+   (
+   echo PORT=5000
+   echo SUPABASE_URL=your_supabase_project_url
+   echo SUPABASE_ANON_KEY=your_supabase_anon_key
+   echo JWT_SECRET=your_jwt_secret_string
+   ) > .env
+   ```
 
-#### 3. Configure Frontend (`client/`)
-In a **new terminal window**, navigate to the `client` directory and install dependencies:
-```bash
-cd client
-npm install
-```
+   > 📌 **Note**: Replace `your_supabase_project_url` and `your_supabase_anon_key` with your actual Supabase credentials. You can find them in your **Supabase Dashboard** → **Project Settings** → **API**. `JWT_SECRET` can be any custom secret string.
 
-Create a file named `.env` in the `client/` directory:
-```env
-VITE_SUPABASE_URL=https://hsygqtygxdvagfxctbuy.supabase.co
-VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhzeWdxdHlneGR2YWdmeGN0YnV5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYwMDc0MDEsImV4cCI6MjEwMTU4MzQwMX0.CVDmZURQK49gNUwkQWcrbYXjVlFXZVzWf27J9YZskGo
-```
+3. Start the backend server:
+   ```cmd
+   node index.js
+   ```
 
-Start the frontend development server:
-```bash
-npm run dev
-```
-*(Runs on `http://localhost:5173`)*
+   *(The backend server will run on `http://localhost:5000`. **Keep this terminal window open and running!**)*
 
-#### 4. Launch Application
-Open your browser and visit **[http://localhost:5173](http://localhost:5173)** 🎉
+---
+
+### Step 4 — Frontend Setup (Terminal 2)
+1. Open a **SECOND** Command Prompt window (do **not** close the first terminal running the backend).
+
+2. In the new terminal window, navigate into the `client` directory:
+   ```cmd
+   cd Eventsphere
+   cd client
+   npm install
+   ```
+
+3. Create the `client/.env` file directly from Command Prompt by running:
+   ```cmd
+   (
+   echo VITE_SUPABASE_URL=your_supabase_project_url
+   echo VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+   ) > .env
+   ```
+
+   *(Replace `your_supabase_project_url` and `your_supabase_anon_key` with your actual Supabase credentials).*
+
+4. Start the frontend development server:
+   ```cmd
+   npm run dev
+   ```
+
+   *(The frontend server will run on `http://localhost:5173`)*
+
+---
+
+### Step 5 — Open the Application
+Open your web browser (Chrome, Edge, Firefox, etc.) and visit:
+
+👉 **[http://localhost:5173](http://localhost:5173)** 🎉
 
 ---
 
 ### ❓ Troubleshooting
 
 #### `Error: supabaseUrl is required.`
-- **Cause**: The `.env` file is missing from your `server/` directory or does not contain `SUPABASE_URL`.
-- **Solution**: Ensure `server/.env` exists and contains valid `SUPABASE_URL` and `SUPABASE_ANON_KEY` values (see Step 2 above).
+- **Cause**: The `.env` file is missing from your `server/` directory, or `SUPABASE_URL` is empty/missing inside `.env`.
+- **Solution**: Ensure `server/.env` exists and contains valid `SUPABASE_URL` and `SUPABASE_ANON_KEY` values (see Step 3 above).
+
+#### `Port 5000 is already in use`
+- **Cause**: Another process or background server is already running on port 5000.
+- **Solution**: Close any previous terminal window running `node index.js`, or change `PORT=5000` to another port in `server/.env`.
+
+#### `'vite' is not recognized as an internal or external command`
+- **Cause**: Dependencies were not installed in the `client` folder.
+- **Solution**: Open the frontend terminal window, navigate to the `client/` directory (`cd client`), and run `npm install`.
 
 ---
 
