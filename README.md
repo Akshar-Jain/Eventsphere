@@ -127,7 +127,8 @@ EventSphere/
 Before getting started, make sure you have the following installed on your machine:
 - **Node.js** (v18 or higher) — [Download Node.js](https://nodejs.org)
 - **Git** — [Download Git](https://git-scm.com)
-- **Supabase Account** — Create a free account at [supabase.com](https://supabase.com)
+
+> 🗄️ **No Supabase account needed!** This project uses a pre-configured demo database — no signup required, just copy the values below.
 
 ---
 
@@ -159,13 +160,13 @@ cd Eventsphere
    ```cmd
    (
    echo PORT=5000
-   echo SUPABASE_URL=your_supabase_project_url
-   echo SUPABASE_ANON_KEY=your_supabase_anon_key
+   echo SUPABASE_URL=https://hsygqtygxdvagfxctbuy.supabase.co
+   echo SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhzeWdxdHlneGR2YWdmeGN0YnV5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYwMDc0MDEsImV4cCI6MjEwMTU4MzQwMX0.CVDmZURQK49gNUwkQWcrbYXjVlFXZVzWf27J9YZskGo
    echo JWT_SECRET=your_jwt_secret_string
    ) > .env
    ```
 
-   > 📌 **Note**: Replace `your_supabase_project_url` and `your_supabase_anon_key` with your actual Supabase credentials. You can find them in your **Supabase Dashboard** → **Project Settings** → **API**. `JWT_SECRET` can be any custom secret string.
+   > 📌 **Note**: The `SUPABASE_URL` and `SUPABASE_ANON_KEY` values above are pre-filled for the demo project — just copy them as-is. `JWT_SECRET` can be any custom secret string you choose (e.g. `mysecret123`).
 
 3. Start the backend server:
    ```cmd
@@ -189,12 +190,12 @@ cd Eventsphere
 3. Create the `client/.env` file directly from Command Prompt by running:
    ```cmd
    (
-   echo VITE_SUPABASE_URL=your_supabase_project_url
-   echo VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+   echo VITE_SUPABASE_URL=https://hsygqtygxdvagfxctbuy.supabase.co
+   echo VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhzeWdxdHlneGR2YWdmeGN0YnV5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYwMDc0MDEsImV4cCI6MjEwMTU4MzQwMX0.CVDmZURQK49gNUwkQWcrbYXjVlFXZVzWf27J9YZskGo
    ) > .env
    ```
 
-   *(Replace `your_supabase_project_url` and `your_supabase_anon_key` with your actual Supabase credentials).*
+   *(These values point to the demo database — copy them exactly as shown above.)*
 
 4. Start the frontend development server:
    ```cmd
