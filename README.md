@@ -123,93 +123,71 @@ EventSphere/
 
 ## 🚀 Local Setup & Installation
 
-## How to Run Locally
+### Prerequisites
+- **Node.js**: v18 or higher
+- **Supabase Account**: A free [Supabase](https://supabase.com) account and project
 
-1. Clone the repo:
+---
+
+### Step-by-Step Setup
+
+#### 1. Clone the Repository
 ```bash
 git clone https://github.com/Akshar-Jain/Eventsphere.git
 cd Eventsphere
 ```
 
-2. Install backend dependencies:
+#### 2. Configure Backend (`server/`)
+Navigate to the `server` directory and install dependencies:
 ```bash
 cd server
 npm install
 ```
 
-3. Install frontend dependencies (in a new terminal):
-```bash
-cd client
-npm install
+Create a file named `.env` in the `server/` directory:
+```env
+PORT=5000
+SUPABASE_URL=https://hsygqtygxdvagfxctbuy.supabase.co
+SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhzeWdxdHlneGR2YWdmeGN0YnV5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYwMDc0MDEsImV4cCI6MjEwMTU4MzQwMX0.CVDmZURQK49gNUwkQWcrbYXjVlFXZVzWf27J9YZskGo
+JWT_SECRET=eventsphere_super_secret_jwt_key_2026
 ```
 
-4. Add `.env` files (see `.env.example` in each folder) with your Supabase credentials.
-
-5. Start the backend:
+Start the backend server:
 ```bash
-cd server
 node index.js
+# or: npm run dev
 ```
 *(Runs on `http://localhost:5000`)*
 
-6. Start the frontend:
+#### 3. Configure Frontend (`client/`)
+In a **new terminal window**, navigate to the `client` directory and install dependencies:
 ```bash
 cd client
+npm install
+```
+
+Create a file named `.env` in the `client/` directory:
+```env
+VITE_SUPABASE_URL=https://hsygqtygxdvagfxctbuy.supabase.co
+VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhzeWdxdHlneGR2YWdmeGN0YnV5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYwMDc0MDEsImV4cCI6MjEwMTU4MzQwMX0.CVDmZURQK49gNUwkQWcrbYXjVlFXZVzWf27J9YZskGo
+```
+
+Start the frontend development server:
+```bash
 npm run dev
 ```
 *(Runs on `http://localhost:5173`)*
 
-7. Open your browser and go to **http://localhost:5173** 🎉
+#### 4. Launch Application
+Open your browser and visit **[http://localhost:5173](http://localhost:5173)** 🎉
 
 ---
 
-### Prerequisites
-- Node.js v18+
-- A free [Supabase](https://supabase.com) account & project
+### ❓ Troubleshooting
 
-### 1. Database Setup
-1. Open your project in the [Supabase Dashboard](https://supabase.com/dashboard) → **SQL Editor**.
-2. Run `server/schema.sql` → creates `users`, `events`, `registrations` tables.
-3. Run `server/rls.sql` → enables Row Level Security and the auto-user-sync trigger.
-
-### 2. Backend Setup
-```bash
-cd server
-npm install
-```
-
-Create `server/.env`:
-```env
-PORT=5000
-SUPABASE_URL=your_supabase_project_url
-SUPABASE_ANON_KEY=your_supabase_anon_key
-JWT_SECRET=your_jwt_secret_string
-```
-
-Start the backend:
-```bash
-npm run dev
-# Server runs at http://localhost:5000
-```
-
-### 3. Frontend Setup
-```bash
-cd client
-npm install
-```
-
-Create `client/.env`:
-```env
-VITE_SUPABASE_URL=your_supabase_project_url
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-```
-
-Start the frontend:
-```bash
-npm run dev
-# Client runs at http://localhost:5173
-# /api requests are proxied to http://localhost:5000
-```
+#### `Error: supabaseUrl is required.`
+- **Cause**: The `.env` file is missing from your `server/` directory or does not contain `SUPABASE_URL`.
+- **Solution**: Ensure `server/.env` exists and contains valid `SUPABASE_URL` and `SUPABASE_ANON_KEY` values (see Step 2 above).
 
 ---
 
