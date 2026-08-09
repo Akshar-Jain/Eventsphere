@@ -24,7 +24,6 @@
 - **🎫 Multi-Ticket Quantity Booking**: Select 1 or more tickets using interactive `-` / `+` quantity controls with real-time total price calculation before booking.
 - **🔒 Auth-Gated Registration**: Unauthenticated users clicking "Sign in to Book Tickets" are gracefully redirected to `/login` with an alert banner and auto-returned to their event page upon sign-in.
 - **Smart Image Fallback**: Every event card uses a deterministic hash of its ID to pick a consistent fallback image from a curated pool.
-- **Movie Premiere Events**: Includes special screenings like *Spider-Man: Brand New Day Premiere* (Mumbai) and *The Odyssey Movie Premiere Night* (Pune).
 - **Sports Event Detection**: Events with sports-related keywords automatically receive a sports-themed hero image.
 - **Event Discovery & City Filtering**: Filter events by category and city, search live across title/description/location.
 - **"More Events You Might Like"**: Event Detail related events strictly match the user's selected city.
